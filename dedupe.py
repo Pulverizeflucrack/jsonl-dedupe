@@ -18,3 +18,12 @@ class DedupeResult:
     lines: Iterator[str]
 
 
+class MalformedLine(ValueError):
+    """Raised when a line isn't valid JSON and skip_bad is off."""
+
+    def __init__(self, lineno: int, detail: str) -> None:
+        super().__init__(f"line {lineno}: {detail}")
+        self.lineno = lineno
+        self.detail = detail
+
+
