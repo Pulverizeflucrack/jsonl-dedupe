@@ -33,3 +33,17 @@ def canonical(value: object) -> str:
     return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
 
 
+def extract(record: object, key_path: str | None) -> tuple[bool, object]:
+    """Pull the value at a dot-separated path. Returns (found, value)."""
+
+    if not key_path:
+        return True, record
+    node = record
+    for part in key_path.split("."):
+        if isinstance(node, dict) and part in node:
+            node = node[part]
+        else:
+            return False, None
+    return True, node
+
+
