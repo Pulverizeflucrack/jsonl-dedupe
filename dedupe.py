@@ -47,3 +47,10 @@ def extract(record: object, key_path: str | None) -> tuple[bool, object]:
     return True, node
 
 
+def _fingerprint(record: object, key_path: str | None) -> tuple[bool, str]:
+    found, value = extract(record, key_path)
+    if not found:
+        return False, ""
+    return True, canonical(value)
+
+
