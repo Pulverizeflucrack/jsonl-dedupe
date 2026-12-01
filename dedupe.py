@@ -27,3 +27,9 @@ class MalformedLine(ValueError):
         self.detail = detail
 
 
+def canonical(value: object) -> str:
+    """Serialize a value so equal JSON values give identical strings."""
+
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+
+
