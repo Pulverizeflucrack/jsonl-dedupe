@@ -85,3 +85,44 @@ def _emit(stream: Iterable[str], key_path: str | None, skip_bad: bool) -> Iterat
     _emit.tally = tally  # type: ignore[attr-defined]
 
 
+def dedupe_lines(
+    lines: Iterable[str], key_path: str | None = None, skip_bad: bool = False
+) -> DedupeResult:
+    """Filter an iterable of JSON Lines, keeping first occurrences.
+
+    The returned ``lines`` iterator yields kept lines with a trailing newline.
+    Tally fields are filled once the iterator is exhausted.
+    """
+
+    tally = {"seen": 0, "kept": 0, "dropped": 0, "bad": 0}
+    already_seen: set[str] = set()
+
+    def generate() -> Iterator[str]:
+        for lineno, raw in enumerate(lines, start=1):
+            text = raw.rstrip("\r\n")
+            if not text.strip():
+                continue
+            tally["seen"] += 1
+            try:
+                record = json.loads(text)
+            except json.JSONDecodeError as exc:
+                if not skip_bad:
+                    raise MalformedLine(lineno, f"invalid JSON ({exc.msg})") from exc
+                tally["bad"] += 1
+                tally["kept"] += 1
+                yield text + "\n"
+                continue
+
+            found, key = _fingerprint(record, key_path)
+            if found and key in already_seen:
+                tally["dropped"] += 1
+                continue
+            if found:
+                already_seen.add(key)
+            tally["kept"] += 1
+            yield text + "\n"
+
+    stream = generate()
+    return _ResultView(tally, stream)  # type: ignore[return-value]
+
+
