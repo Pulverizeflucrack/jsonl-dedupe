@@ -126,3 +126,25 @@ def dedupe_lines(
     return _ResultView(tally, stream)  # type: ignore[return-value]
 
 
+class _ResultView(DedupeResult):
+    """DedupeResult whose tallies update as the line iterator runs."""
+
+    def __init__(self, tally: dict[str, int], stream: Iterator[str]) -> None:
+        object.__setattr__(self, "_tally", tally)
+        super().__init__(0, 0, 0, 0, stream)
+
+    @property
+    def seen(self) -> int:  # type: ignore[override]
+        return self._tally["seen"]
+
+    @property
+    def kept(self) -> int:  # type: ignore[override]
+        return self._tally["kept"]
+
+    @property
+    def dropped(self) -> int:  # type: ignore[override]
+        return self._tally["dropped"]
+
+    @property
+    def bad(self) -> int:  # type: ignore[override]
+        return self._tally["bad"]
