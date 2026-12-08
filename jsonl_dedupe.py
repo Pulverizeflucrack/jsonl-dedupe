@@ -57,3 +57,9 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _open_input(path: str) -> IO[str]:
+    if path == "-":
+        return sys.stdin
+    return Path(path).open("r", encoding="utf-8", newline="")
+
+
