@@ -63,3 +63,9 @@ def _open_input(path: str) -> IO[str]:
     return Path(path).open("r", encoding="utf-8", newline="")
 
 
+def _open_output(path: str | None) -> IO[str]:
+    if path is None:
+        return sys.stdout
+    return Path(path).open("w", encoding="utf-8", newline="")
+
+
