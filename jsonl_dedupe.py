@@ -77,3 +77,14 @@ def _open_stats(path: str | None) -> IO[str]:
     return Path(path).open("w", encoding="utf-8", newline="")
 
 
+def _format_stats(result, skip_bad: bool) -> str:
+    parts = [
+        f"seen={result.seen}",
+        f"kept={result.kept}",
+        f"dropped={result.dropped}",
+    ]
+    if skip_bad:
+        parts.append(f"bad={result.bad}")
+    return " ".join(parts)
+
+
