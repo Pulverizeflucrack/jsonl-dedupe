@@ -50,3 +50,5 @@ The canonical form of each kept record is stored in memory, so memory use grows 
 Blank lines are ignored and not counted. A line that fails to parse raises an error naming the line number on stderr and exits with status `1`, unless `--skip-bad` is given; such lines are then counted in `bad`, passed through unchanged, and included in `kept`. Input or output paths that cannot be opened exit with status `2`.
 
 Input order is never changed; the first occurrence of each record is kept.
+
+<!-- updated: 2026-12-24 -->
