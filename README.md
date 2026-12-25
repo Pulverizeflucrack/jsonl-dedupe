@@ -51,4 +51,4 @@ Blank lines are ignored and not counted. A line that fails to parse raises an er
 
 Input order is never changed; the first occurrence of each record is kept.
 
-<!-- updated: 2026-12-24 -->
+<!-- updated: 2026-12-25 -->
